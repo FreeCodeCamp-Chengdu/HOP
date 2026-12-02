@@ -33,7 +33,7 @@ export default {
   registration_period: '報名時段',
   activity_period: '活動時段',
   register_after: ({ distance, unit }: ReturnType<typeof diffTime>) =>
-    textJoin(distance + '', unit, '後開始報名'),
+    textJoin(`${distance}`, unit, '後開始報名'),
   accepting_applications: '正在報名',
   activity_ended: '比賽結束',
   my_team: '我的團隊',
@@ -305,16 +305,22 @@ export default {
   grant: '授予',
   confirm: '確認',
   team_name: '團隊名稱',
-  huaweicloud: '華爲雲',
-  microsoft: '微軟',
-  authing: 'Authing',
-  gitcafe: 'Gitcafe',
-  ubuntukylin: '優麒麟',
-  alauda: '霛雀云',
-  jikexueyuan: '極客學院',
-  jstorm: 'JStorm',
-  wicresoft: '微創科技',
-  juhe: '聚合數據',
+  partners_section_badge: '生態共建',
+  partners_section_title: '合作夥伴虛位以待',
+  partners_section_subtitle:
+    '我們正在開放招募志同道合的企業、雲廠商、開源社群與高校夥伴，共同賦能下一代創新者。',
+  partner_slot_sponsor_title: '贊助與算力夥伴',
+  partner_slot_sponsor_desc:
+    '提供賽事獎金池、雲主機算力、AI 模型額度或開發者工具支持，直達核心極客群體。',
+  partner_slot_community_title: '聯合主辦社群與高校',
+  partner_slot_community_desc:
+    '共建城市線下極客站點、導師評審團與技術工作坊，持續擴大開源與技術影響力。',
+  partner_slot_challenge_title: '企業命題與技術合作',
+  partner_slot_challenge_desc:
+    '發布真實產業場景技術賽題，在實戰衝刺中沉澱創新原型並發掘優秀技術人才。',
+  partner_slot_open_tag: '開放招募中',
+  become_partner: '申請成為合作夥伴',
+  event_partners_recruiting: '本屆賽事合作夥伴與贊助商開放招募中，歡迎聯繫主辦方共建。',
   hackathon_message: '黑客松平臺消息',
   Second: '秒',
   Minute: '分',
@@ -353,5 +359,5 @@ export default {
   delete_questionnaire_success: '刪除問卷成功！',
   preview_questionnaire: '預覽問卷',
   confirm_to_delete_questionnaire: '確定刪除該問卷？',
-  for_example: (example: string) => '例如：' + example,
+  for_example: (example: string) => `例如：${example}`,
 } as const;

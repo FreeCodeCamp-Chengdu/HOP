@@ -15,14 +15,17 @@ interface OpenSourcePageProps {
   contributors: Contributor[];
 }
 
-export const getServerSideProps = compose<{}, OpenSourcePageProps>(cache(), async () => {
-  const repositoryStore = new SourceRepositoryModel();
+export const getServerSideProps = compose<Record<string, never>, OpenSourcePageProps>(
+  cache(),
+  async () => {
+    const repositoryStore = new SourceRepositoryModel();
 
-  const contributors = await repositoryStore.getAllContributors(),
-    repositories = JSON.parse(JSON.stringify(repositoryStore.allItems));
+    const contributors = await repositoryStore.getAllContributors(),
+      repositories = JSON.parse(JSON.stringify(repositoryStore.allItems));
 
-  return { props: { repositories, contributors } };
-});
+    return { props: { repositories, contributors } };
+  },
+);
 
 const OpenSourcePage: FC<OpenSourcePageProps> = observer(({ repositories, contributors }) => {
   const { t } = useContext(I18nContext);
@@ -33,7 +36,7 @@ const OpenSourcePage: FC<OpenSourcePageProps> = observer(({ repositories, contri
       <h1 className="my-5 text-center">{t('open_source_code')}</h1>
 
       {[...SourceRepository].reverse().map((list, index, { length }) => (
-        <section key={index}>
+        <section key={list[0]}>
           <h2 className="my-4">v{length - index}</h2>
 
           <Row as="ul" className="list-unstyled g-3">
@@ -58,8 +61,7 @@ const OpenSourcePage: FC<OpenSourcePageProps> = observer(({ repositories, contri
       <UserRankView
         style={{
           // @ts-expect-error remove in React 19
-          '--logo-image':
-            'url(https://hackathon-api.static.kaiyuanshe.cn/6342619375fa1817e0f56ce1/2022/10/09/logo22.jpg)',
+          '--logo-image': 'url(/rank-badge.svg)',
         }}
         title={t('hacker_pavilion')}
         rank={contributors.map(({ id, login, avatar_url, email, html_url, contributions }) => ({

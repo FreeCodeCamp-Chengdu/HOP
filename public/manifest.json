@@ -8,13 +8,14 @@
   "orientation": "any",
   "lang": "zh-CN",
   "dir": "ltr",
-  "theme_color": "rgba(0,0,0,0.5)",
-  "background_color": "transparent",
+  "theme_color": "#0f172a",
+  "background_color": "#f5f7fb",
   "icons": [
     {
-      "src": "https://hackathon-api.static.kaiyuanshe.cn/static/logo.jpg",
-      "type": "image/jpg",
-      "sizes": "71x71"
+      "src": "/logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
     }
   ]
 }
