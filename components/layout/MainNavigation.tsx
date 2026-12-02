@@ -31,9 +31,11 @@ export const MainNavigation = observer(() => {
       <Container>
         <Navbar.Brand href="/" className="d-flex align-items-center gap-3 text-white">
           <Image
-            className={classNames('align-top', styles.logo)}
-            src="https://hackathon-api.static.kaiyuanshe.cn/static/logo.jpg"
+            className="align-top rounded-3"
+            src="/logo.svg"
             alt="logo"
+            width={40}
+            height={40}
           />
           <div className="fw-semibold">{t('open_hackathon_platform')}</div>
         </Navbar.Brand>

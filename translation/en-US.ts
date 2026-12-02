@@ -33,7 +33,7 @@ export default {
   registration_period: 'Registration Period',
   activity_period: 'Activity Period',
   register_after: ({ distance, unit }: ReturnType<typeof diffTime>) =>
-    textJoin('Registration after', distance + '', unit),
+    textJoin('Registration after', `${distance}`, unit),
   accepting_applications: 'Accepting Applications',
   activity_ended: 'Activity ended',
   my_team: 'My Team',
@@ -310,16 +310,22 @@ export default {
   grant: 'Grant',
   confirm: 'Confirm',
   team_name: 'Team name',
-  huaweicloud: 'Huawei Cloud',
-  microsoft: 'Microsoft',
-  authing: 'Authing',
-  gitcafe: 'Gitcafe',
-  ubuntukylin: 'Ubuntukylin',
-  alauda: 'Alauda',
-  jikexueyuan: 'Jikexueyuan',
-  jstorm: 'JStorm',
-  wicresoft: 'Wicresoft',
-  juhe: 'Juhe',
+  partners_section_badge: 'Ecosystem Partners',
+  partners_section_title: 'Partner Slots Open',
+  partners_section_subtitle:
+    'We welcome forward-thinking companies, cloud providers, open-source communities, and universities to empower builders together.',
+  partner_slot_sponsor_title: 'Sponsorship & Compute',
+  partner_slot_sponsor_desc:
+    'Provide prize pools, cloud credits, AI tokens, or developer tools to connect directly with passionate builders.',
+  partner_slot_community_title: 'Co-host Communities & Universities',
+  partner_slot_community_desc:
+    'Co-organize local hacker hubs, mentor panels, and technical workshops to grow open-source impact.',
+  partner_slot_challenge_title: 'Enterprise Challenges & Bounties',
+  partner_slot_challenge_desc:
+    'Launch real-world technical challenges to incubate prototypes and discover standout engineering talent.',
+  partner_slot_open_tag: 'Open for Inquiry',
+  become_partner: 'Become a Partner',
+  event_partners_recruiting: 'Sponsors and partners for this event are currently open for inquiry.',
   hackathon_message: 'Hackathon message',
   Second: 'Second',
   Minute: 'Minute',
@@ -358,5 +364,5 @@ export default {
   delete_questionnaire_success: 'The questionnaire has been deleted successfully!',
   preview_questionnaire: 'Preview the questionnaire',
   confirm_to_delete_questionnaire: 'Confirm to delete the questionnaire?',
-  for_example: (example: string) => 'E.g., ' + example,
+  for_example: (example: string) => `E.g., ${example}`,
 } as const;

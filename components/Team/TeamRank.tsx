@@ -3,7 +3,7 @@ import { observer } from 'mobx-react';
 import { ObservedComponent } from 'mobx-react-helper';
 
 import { TeamModel } from '../../models/Activity/Team';
-import { i18n, I18nContext } from '../../models/Base/Translation';
+import { I18nContext, i18n } from '../../models/Base/Translation';
 
 export interface TeamRankProps {
   activityName: string;
@@ -27,8 +27,7 @@ export class TeamRank extends ObservedComponent<TeamRankProps, typeof i18n> {
       <UserRankView
         style={{
           // @ts-expect-error remove in React 19
-          '--logo-image':
-            'url(https://hackathon-api.static.kaiyuanshe.cn/6342619375fa1817e0f56ce1/2022/10/09/logo22.jpg)',
+          '--logo-image': 'url(/rank-badge.svg)',
         }}
         title={t('hacker_pavilion')}
         rank={allItems.map(

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="trophy-gold" x1="24" y1="20" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="medal-ring" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.08" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="64" cy="64" r="56" fill="url(#medal-ring)" stroke="#F59E0B" stroke-opacity="0.28" stroke-width="2" />
+
+  <!-- Trophy Handles -->
+  <path
+    d="M40 38H30C26.6863 38 24 40.6863 24 44V48C24 56.8366 31.1634 64 40 64H43"
+    stroke="url(#trophy-gold)"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M88 38H98C101.314 38 104 40.6863 104 44V48C104 56.8366 96.8366 64 88 64H85"
+    stroke="url(#trophy-gold)"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+
+  <!-- Trophy Cup -->
+  <path
+    d="M38 32C38 29.7909 39.7909 28 42 28H86C88.2091 28 90 29.7909 90 32V54C90 68.3594 78.3594 80 64 80C49.6406 80 38 68.3594 38 54V32Z"
+    fill="url(#trophy-gold)"
+  />
+
+  <!-- Stem & Base -->
+  <path d="M58 79H70V92H58V79Z" fill="#D97706" />
+  <rect x="44" y="92" width="40" height="10" rx="5" fill="url(#trophy-gold)" />
+
+  <!-- Star Emblem Inside Cup -->
+  <path
+    d="M64 39L67.7 46.5L76 47.7L70 53.5L71.4 61.8L64 57.9L56.6 61.8L58 53.5L52 47.7L60.3 46.5L64 39Z"
+    fill="#FFFBEB"
+  />
+</svg>

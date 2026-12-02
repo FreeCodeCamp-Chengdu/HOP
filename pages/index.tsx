@@ -10,7 +10,7 @@ import { Badge, Button, Card, Carousel, Col, Container, Image, Row } from 'react
 import { ActivityListLayout } from '../components/Activity/ActivityList';
 import { PageHead } from '../components/layout/PageHead';
 import { ActivityModel } from '../models/Activity';
-import { i18n, I18nContext } from '../models/Base/Translation';
+import { I18nContext, i18n } from '../models/Base/Translation';
 import { UserModel } from '../models/User';
 import styles from './index.module.less';
 
@@ -19,14 +19,18 @@ interface HomePageProps {
   topUsers: UserRank[];
 }
 
-export const getServerSideProps = compose<{}, HomePageProps>(cache(), errorLogger, async () => {
-  const [activities, topUsers] = await Promise.all([
-    new ActivityModel().getList({}, 1, 6),
-    new UserModel().getUserTopList(),
-  ]);
+export const getServerSideProps = compose<Record<string, never>, HomePageProps>(
+  cache(),
+  errorLogger,
+  async () => {
+    const [activities, topUsers] = await Promise.all([
+      new ActivityModel().getList({}, 1, 6),
+      new UserModel().getUserTopList(),
+    ]);
 
-  return { props: JSON.parse(JSON.stringify({ activities, topUsers })) };
-});
+    return { props: JSON.parse(JSON.stringify({ activities, topUsers })) };
+  },
+);
 
 @observer
 export default class HomePage extends ObservedComponent<HomePageProps, typeof i18n> {
@@ -64,19 +68,42 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
 
     return [
       {
-        icon: 'bi-lightning-charge',
+        icon: 'lightning-charge',
         title: t('feature_speed_title'),
         description: t('feature_speed_desc'),
       },
       {
-        icon: 'bi-kanban',
+        icon: 'kanban',
         title: t('feature_tooling_title'),
         description: t('feature_tooling_desc'),
       },
       {
-        icon: 'bi-people',
+        icon: 'people',
         title: t('feature_support_title'),
         description: t('feature_support_desc'),
+      },
+    ];
+  }
+
+  @computed
+  get partnerSlots() {
+    const { t } = this.observedContext;
+
+    return [
+      {
+        icon: 'cpu',
+        title: t('partner_slot_sponsor_title'),
+        description: t('partner_slot_sponsor_desc'),
+      },
+      {
+        icon: 'people',
+        title: t('partner_slot_community_title'),
+        description: t('partner_slot_community_desc'),
+      },
+      {
+        icon: 'trophy',
+        title: t('partner_slot_challenge_title'),
+        description: t('partner_slot_challenge_desc'),
       },
     ];
   }
@@ -129,7 +156,7 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
       <>
         <PageHead />
 
-        <section className={classNames(styles['hero-section'], 'text-white pt-5')}>
+        <section className={classNames(styles['hero-section'], 'text-white py-5')}>
           <Container className="position-relative">
             <Row className="align-items-center gy-5" lg={2}>
               <Col>
@@ -154,7 +181,7 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
               </Col>
 
               <Col>
-                <Card className={classNames(styles['hero-carousel-card'], 'border-0 shadow-lg')}>
+                <Card className="rounded-5 overflow-hidden bg-dark bg-opacity-50 border-0 shadow-lg">
                   <Card.Body className="p-0">
                     {this.bannerActivities.length ? (
                       this.renderBanner()
@@ -170,22 +197,19 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
 
         <section className="py-5 bg-body-tertiary">
           <Container>
-            <hgroup className={classNames(styles['section-heading'], 'text-center mb-5')}>
+            <hgroup className="text-center mb-5">
               <Badge className="text-uppercase bg-primary-subtle text-primary">
                 {t('features_section_title')}
               </Badge>
-              <h2 className="mt-3">{t('features_section_subtitle')}</h2>
+              <h2 className="fw-semibold mt-3">{t('features_section_subtitle')}</h2>
               <p className="text-muted">{t('platform_tagline')}</p>
             </hgroup>
 
             <Row className="g-4" md={3}>
               {this.features.map(({ icon, title, description }) => (
                 <Col key={title}>
-                  <Card
-                    className={classNames(styles['feature-card'], 'h-100 border-0 shadow-sm')}
-                    body
-                  >
-                    <div className={classNames(styles['icon-circle'], 'mb-4')}>
+                  <Card className="h-100 rounded-4 border-0 shadow-sm" body>
+                    <div className="d-inline-flex justify-content-center align-items-center rounded-4 bg-primary bg-opacity-10 text-primary fs-5 p-3 lh-1 mb-4">
                       <Icon name={icon} />
                     </div>
                     <Card.Title>{title}</Card.Title>
@@ -204,7 +228,7 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
                 <small className="text-uppercase text-muted fw-semibold">
                   {t('featured_section_subtitle')}
                 </small>
-                <h2 className="mt-2">{t('featured_section_title')}</h2>
+                <h2 className="fw-semibold mt-2">{t('featured_section_title')}</h2>
               </hgroup>
 
               <Button variant="outline-primary" href="/activity/">
@@ -223,21 +247,15 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
                 <Badge className="text-uppercase mb-3 bg-info-subtle text-dark">
                   {t('ranking_section_subtitle')}
                 </Badge>
-                <h2>{t('ranking_section_title')}</h2>
+                <h2 className="fw-semibold">{t('ranking_section_title')}</h2>
                 <p className="text-muted">{t('hero_subtitle')}</p>
               </Col>
               <Col lg={7}>
-                <div
-                  className={classNames(
-                    styles['user-rank-panel'],
-                    'p-4 rounded-4 bg-white shadow-sm',
-                  )}
-                >
+                <div className="p-4 rounded-4 bg-white shadow-sm">
                   <UserRankView
                     style={{
                       // @ts-expect-error remove in React 19
-                      '--logo-image':
-                        'url(https://hackathon-api.static.kaiyuanshe.cn/6342619375fa1817e0f56ce1/2022/10/09/logo22.jpg)',
+                      '--logo-image': 'url(/rank-badge.svg)',
                     }}
                     title={t('hacker_pavilion')}
                     rank={topUsers.map(({ userId, user: { name, avatar, email }, score }) => ({
@@ -257,7 +275,60 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
 
         <section className="py-5">
           <Container>
-            <div className={classNames(styles['cta-card'], 'rounded-4 p-4 p-md-5 text-white')}>
+            <div className="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-5">
+              <hgroup>
+                <Badge className="text-uppercase bg-primary-subtle text-primary">
+                  {t('partners_section_badge')}
+                </Badge>
+                <h2 className="fw-semibold mt-3 mb-2">{t('partners_section_title')}</h2>
+                <p className="text-muted mb-0">{t('partners_section_subtitle')}</p>
+              </hgroup>
+
+              <Button
+                variant="outline-primary"
+                className="flex-shrink-0"
+                href="mailto:developer@fcc-cd.dev"
+              >
+                <Icon name="envelope" className="me-2" />
+                {t('become_partner')}
+              </Button>
+            </div>
+
+            <Row className="g-4" md={3}>
+              {this.partnerSlots.map(({ icon, title, description }) => (
+                <Col key={title}>
+                  <Card
+                    className={classNames(
+                      styles['partner-slot-card'],
+                      'h-100 p-2 rounded-4 border border-primary-subtle bg-body-tertiary shadow-sm',
+                    )}
+                    body
+                  >
+                    <div className="d-flex justify-content-between align-items-start mb-4">
+                      <div className="d-inline-flex justify-content-center align-items-center rounded-4 bg-primary bg-opacity-10 text-primary fs-5 p-3 lh-1">
+                        <Icon name={icon} />
+                      </div>
+                      <Badge pill bg="primary-subtle" text="primary" className="fw-medium">
+                        {t('partner_slot_open_tag')}
+                      </Badge>
+                    </div>
+                    <Card.Title className="fw-semibold">{title}</Card.Title>
+                    <Card.Text className="text-muted small mb-0">{description}</Card.Text>
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+          </Container>
+        </section>
+
+        <section className="py-5">
+          <Container>
+            <div
+              className={classNames(
+                styles['cta-card'],
+                'rounded-4 shadow-lg p-4 p-md-5 text-white',
+              )}
+            >
               <Row className="align-items-center gy-4">
                 <Col lg={8}>
                   <Badge bg="light" text="dark" className="text-uppercase mb-3">

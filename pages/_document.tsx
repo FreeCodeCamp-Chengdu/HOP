@@ -21,21 +21,8 @@ export default class CustomDocument extends Document<CustomDocumentProps> {
     return (
       <Html lang={language} data-bs-theme={colorScheme}>
         <Head>
-          <link rel="icon" href="https://hackathon-api.static.kaiyuanshe.cn/static/logo.jpg" />
+          <link rel="icon" type="image/svg+xml" href="/logo.svg" />
           <link rel="manifest" href="/manifest.json" />
-          <script src="https://polyfill.web-cell.dev/feature/PWAManifest.js" />
-
-          <link
-            rel="stylesheet"
-            href="https://unpkg.com/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-          />
-          <link
-            rel="stylesheet"
-            href="https://unpkg.com/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-          />
-          <link rel="stylesheet" href="https://unpkg.com/idea-react@2.0.0-rc.13/dist/index.css" />
-          <link rel="stylesheet" href="https://unpkg.com/mobx-restful-table@2.6.3/dist/index.css" />
-          <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
         </Head>
 
         <body>
