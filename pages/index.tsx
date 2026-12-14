@@ -14,6 +14,12 @@ import { I18nContext, i18n } from '../models/Base/Translation';
 import { UserModel } from '../models/User';
 import styles from './index.module.less';
 
+interface HomeCard {
+  icon: string;
+  title: string;
+  description: string;
+}
+
 interface HomePageProps {
   activities: Hackathon[];
   topUsers: UserRank[];
@@ -113,6 +119,17 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
     return this.observedProps.activities.filter(({ banners }) => banners?.[0]);
   }
 
+  @computed
+  get userRank() {
+    return this.observedProps.topUsers.map(({ userId, user: { name, avatar, email }, score }) => ({
+      id: userId,
+      name,
+      avatar,
+      email,
+      score,
+    }));
+  }
+
   renderPrimaryActions() {
     const { t } = this.observedContext;
 
@@ -128,29 +145,71 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
     );
   }
 
-  renderBanner = () => (
-    <Carousel>
-      {this.bannerActivities.map(({ name: key, displayName, ribbon, banners: [{ uri }] }) => (
-        <Carousel.Item key={key}>
-          <a className="d-block stretched-link" href={`/activity/${key}/`}>
-            <Image
-              className={classNames('w-100 object-fit-cover', styles['hero-carousel-img'])}
-              src={uri}
-              alt={displayName}
-            />
-          </a>
-          <Carousel.Caption className="text-shadow">
-            <h3>{displayName}</h3>
-            <p>{ribbon}</p>
-          </Carousel.Caption>
-        </Carousel.Item>
-      ))}
-    </Carousel>
+  renderBannerItem = ({ name: key, displayName, ribbon, banners: [{ uri }] }: Hackathon) => (
+    <Carousel.Item key={key}>
+      <a className="d-block stretched-link" href={`/activity/${key}/`}>
+        <Image
+          className={classNames('w-100 object-fit-cover', styles['hero-carousel-img'])}
+          src={uri}
+          alt={displayName}
+        />
+      </a>
+      <Carousel.Caption className="text-shadow">
+        <h3>{displayName}</h3>
+        <p>{ribbon}</p>
+      </Carousel.Caption>
+    </Carousel.Item>
   );
+
+  renderStat = ({ label, value }: { label: string; value: string }) => (
+    <li key={label}>
+      <div className="display-6 fw-semibold">{value}</div>
+      <small className="text-white-50 text-uppercase">{label}</small>
+    </li>
+  );
+
+  renderFeature = ({ icon, title, description }: HomeCard) => (
+    <Col key={title}>
+      <Card className="h-100 rounded-4 border-0 shadow-sm" body>
+        <div className="d-inline-flex justify-content-center align-items-center rounded-4 bg-primary bg-opacity-10 text-primary fs-5 p-3 lh-1 mb-4">
+          <Icon name={icon} />
+        </div>
+        <Card.Title>{title}</Card.Title>
+        <Card.Text className="text-muted">{description}</Card.Text>
+      </Card>
+    </Col>
+  );
+
+  renderPartnerSlot = ({ icon, title, description }: HomeCard) => {
+    const { t } = this.observedContext;
+
+    return (
+      <Col key={title}>
+        <Card
+          className={classNames(
+            styles['partner-slot-card'],
+            'h-100 p-2 rounded-4 border border-primary-subtle bg-body-tertiary shadow-sm',
+          )}
+          body
+        >
+          <div className="d-flex justify-content-between align-items-start mb-4">
+            <div className="d-inline-flex justify-content-center align-items-center rounded-4 bg-primary bg-opacity-10 text-primary fs-5 p-3 lh-1">
+              <Icon name={icon} />
+            </div>
+            <Badge pill bg="primary-subtle" text="primary" className="fw-medium">
+              {t('partner_slot_open_tag')}
+            </Badge>
+          </div>
+          <Card.Title className="fw-semibold">{title}</Card.Title>
+          <Card.Text className="text-muted small mb-0">{description}</Card.Text>
+        </Card>
+      </Col>
+    );
+  };
 
   render() {
     const { t } = this.observedContext,
-      { activities, topUsers } = this.props;
+      { activities } = this.props;
 
     return (
       <>
@@ -170,21 +229,14 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
                   {this.renderPrimaryActions()}
                 </nav>
 
-                <ul className="d-flex flex-wrap gap-4 mt-5">
-                  {this.stats.map(({ label, value }) => (
-                    <li key={label}>
-                      <div className="display-6 fw-semibold">{value}</div>
-                      <small className="text-white-50 text-uppercase">{label}</small>
-                    </li>
-                  ))}
-                </ul>
+                <ul className="d-flex flex-wrap gap-4 mt-5">{this.stats.map(this.renderStat)}</ul>
               </Col>
 
               <Col>
                 <Card className="rounded-5 overflow-hidden bg-dark bg-opacity-50 border-0 shadow-lg">
                   <Card.Body className="p-0">
                     {this.bannerActivities.length ? (
-                      this.renderBanner()
+                      <Carousel>{this.bannerActivities.map(this.renderBannerItem)}</Carousel>
                     ) : (
                       <div className="p-5 text-center text-white-50">{t('no_news_yet')}</div>
                     )}
@@ -206,17 +258,7 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
             </hgroup>
 
             <Row className="g-4" md={3}>
-              {this.features.map(({ icon, title, description }) => (
-                <Col key={title}>
-                  <Card className="h-100 rounded-4 border-0 shadow-sm" body>
-                    <div className="d-inline-flex justify-content-center align-items-center rounded-4 bg-primary bg-opacity-10 text-primary fs-5 p-3 lh-1 mb-4">
-                      <Icon name={icon} />
-                    </div>
-                    <Card.Title>{title}</Card.Title>
-                    <Card.Text className="text-muted">{description}</Card.Text>
-                  </Card>
-                </Col>
-              ))}
+              {this.features.map(this.renderFeature)}
             </Row>
           </Container>
         </section>
@@ -258,13 +300,7 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
                       '--logo-image': 'url(/rank-badge.svg)',
                     }}
                     title={t('hacker_pavilion')}
-                    rank={topUsers.map(({ userId, user: { name, avatar, email }, score }) => ({
-                      id: userId,
-                      name,
-                      avatar,
-                      email,
-                      score,
-                    }))}
+                    rank={this.userRank}
                     linkOf={({ id }) => `/user/${id}`}
                   />
                 </div>
@@ -295,28 +331,7 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
             </div>
 
             <Row className="g-4" md={3}>
-              {this.partnerSlots.map(({ icon, title, description }) => (
-                <Col key={title}>
-                  <Card
-                    className={classNames(
-                      styles['partner-slot-card'],
-                      'h-100 p-2 rounded-4 border border-primary-subtle bg-body-tertiary shadow-sm',
-                    )}
-                    body
-                  >
-                    <div className="d-flex justify-content-between align-items-start mb-4">
-                      <div className="d-inline-flex justify-content-center align-items-center rounded-4 bg-primary bg-opacity-10 text-primary fs-5 p-3 lh-1">
-                        <Icon name={icon} />
-                      </div>
-                      <Badge pill bg="primary-subtle" text="primary" className="fw-medium">
-                        {t('partner_slot_open_tag')}
-                      </Badge>
-                    </div>
-                    <Card.Title className="fw-semibold">{title}</Card.Title>
-                    <Card.Text className="text-muted small mb-0">{description}</Card.Text>
-                  </Card>
-                </Col>
-              ))}
+              {this.partnerSlots.map(this.renderPartnerSlot)}
             </Row>
           </Container>
         </section>
