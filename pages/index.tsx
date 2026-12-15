@@ -14,11 +14,7 @@ import { I18nContext, i18n } from '../models/Base/Translation';
 import { UserModel } from '../models/User';
 import styles from './index.module.less';
 
-interface HomeCard {
-  icon: string;
-  title: string;
-  description: string;
-}
+type HomeCard = Record<'icon' | 'title' | 'description', string>;
 
 interface HomePageProps {
   activities: Hackathon[];
@@ -161,7 +157,7 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
     </Carousel.Item>
   );
 
-  renderStat = ({ label, value }: { label: string; value: string }) => (
+  renderStat = ({ label, value }: Record<'label' | 'value', string>) => (
     <li key={label}>
       <div className="display-6 fw-semibold">{value}</div>
       <small className="text-white-50 text-uppercase">{label}</small>
