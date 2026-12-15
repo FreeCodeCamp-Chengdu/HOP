@@ -14,3 +14,10 @@ export const { token, JWT } = (globalThis.document ? parseCookie() : {}) as Reco
   'token' | 'JWT',
   string
 >;
+
+export const PlatformLinks = {
+  wiki: 'https://open-source-bazaar.feishu.cn/wiki/DxVJwVmfhikCcgkEsU5cwD2QnSg',
+  email: 'developer@fcc-cd.dev',
+  github: 'https://github.com/FreeCodeCamp-Chengdu/HOP',
+  status: 'https://monitor.fcc-cd.dev/status/service',
+} as const;

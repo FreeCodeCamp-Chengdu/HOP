@@ -47,23 +47,19 @@ export class WorkspaceModel extends TeamWorkModel {
 }
 
 export const SourceRepository = [
-  ['kaiyuanshe/open-hackathon'],
-  [
-    'kaiyuanshe/OpenHackathon-Web',
-    'kaiyuanshe/open-hackathon-api',
-    'kaiyuanshe/open-hackathon-guacamole',
-    'kaiyuanshe/cloudengine',
-  ],
-  [
-    'FreeCodeCamp-Chengdu/HOP',
-    'FreeCodeCamp-Chengdu/HOP-service',
-    'FreeCodeCamp-Chengdu/HOP-server',
-  ],
+  {
+    version: 3,
+    repositories: [
+      'FreeCodeCamp-Chengdu/HOP',
+      'FreeCodeCamp-Chengdu/HOP-service',
+      'FreeCodeCamp-Chengdu/HOP-server',
+    ],
+  },
 ];
 
 export class SourceRepositoryModel extends RepositoryModel {
   async loadPage(page: number, per_page: number, { relation }: RepositoryFilter) {
-    const list = SourceRepository.flat()
+    const list = SourceRepository.flatMap(({ repositories }) => repositories)
       .uniqueBy()
       .slice((page - 1) * per_page, page * per_page);
 

@@ -6,9 +6,9 @@ import { observer } from 'mobx-react';
 import { ObservedComponent } from 'mobx-react-helper';
 import { cache, compose, errorLogger } from 'next-ssr-middleware';
 import { Badge, Button, Card, Carousel, Col, Container, Image, Row } from 'react-bootstrap';
-
 import { ActivityListLayout } from '../components/Activity/ActivityList';
 import { PageHead } from '../components/layout/PageHead';
+import { PlatformLinks } from '../configuration';
 import { ActivityModel } from '../models/Activity';
 import { I18nContext, i18n } from '../models/Base/Translation';
 import { UserModel } from '../models/User';
@@ -319,7 +319,7 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
               <Button
                 variant="outline-primary"
                 className="flex-shrink-0"
-                href="mailto:developer@fcc-cd.dev"
+                href={`mailto:${PlatformLinks.email}`}
               >
                 <Icon name="envelope" className="me-2" />
                 {t('become_partner')}
@@ -354,7 +354,7 @@ export default class HomePage extends ObservedComponent<HomePageProps, typeof i1
                     <Button
                       size="lg"
                       variant="outline-light"
-                      href="https://kaiyuanshe.feishu.cn/wiki/wikcnR3wHyfVDrYW2TteaUzAnlh"
+                      href={PlatformLinks.wiki}
                       target="_blank"
                       rel="noreferrer"
                     >

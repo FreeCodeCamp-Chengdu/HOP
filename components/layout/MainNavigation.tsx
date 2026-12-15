@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useContext, useEffect, useState } from 'react';
 import { Container, Image, Nav, Navbar } from 'react-bootstrap';
 
+import { PlatformLinks } from '../../configuration';
 import { I18nContext } from '../../models/Base/Translation';
 import styles from './MainNavigation.module.less';
 
@@ -50,7 +51,7 @@ export const MainNavigation = observer(() => {
               <Nav.Link
                 className="text-white-50 text-nowrap"
                 target="_blank"
-                href="https://kaiyuanshe.feishu.cn/wiki/wikcnR3wHyfVDrYW2TteaUzAnlh"
+                href={PlatformLinks.wiki}
               >
                 {t('get_started')}
               </Nav.Link>

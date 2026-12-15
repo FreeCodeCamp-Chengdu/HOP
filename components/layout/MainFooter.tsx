@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useContext } from 'react';
 import { Col, Container, Image, Row } from 'react-bootstrap';
 
+import { PlatformLinks } from '../../configuration';
 import { I18nContext } from '../../models/Base/Translation';
 import styles from './MainFooter.module.less';
 
@@ -31,7 +32,7 @@ const FooterBrand = observer(() => {
       <nav className="d-flex gap-3">
         <a
           className={footerIconClass}
-          href="https://github.com/FreeCodeCamp-Chengdu/HOP"
+          href={PlatformLinks.github}
           target="_blank"
           rel="noreferrer"
           aria-label="GitHub"
@@ -40,14 +41,14 @@ const FooterBrand = observer(() => {
         </a>
         <a
           className={footerIconClass}
-          href="https://monitor.fcc-cd.dev/status/service"
+          href={PlatformLinks.status}
           target="_blank"
           rel="noreferrer"
           aria-label="Status"
         >
           <Icon name="hdd-network" size={1.1} />
         </a>
-        <a className={footerIconClass} href="mailto:hackathon@kaiyuanshe.cn" aria-label="Email">
+        <a className={footerIconClass} href={`mailto:${PlatformLinks.email}`} aria-label="Email">
           <Icon name="envelope" />
         </a>
       </nav>
@@ -70,12 +71,7 @@ const FooterResources = observer(() => {
           {t('open_source_code')}
         </Link>
 
-        <a
-          className={footerLinkClass}
-          href="https://kaiyuanshe.feishu.cn/wiki/wikcnR3wHyfVDrYW2TteaUzAnlh"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a className={footerLinkClass} href={PlatformLinks.wiki} target="_blank" rel="noreferrer">
           {t('get_started')}
         </a>
       </nav>
@@ -113,18 +109,13 @@ const FooterContact = observer(() => {
     <Col xs={12} md={4} lg={2}>
       <h6 className="text-uppercase small text-white-50 mb-3">{t('keep_connection')}</h6>
       <nav className="d-flex flex-column gap-2">
-        <a className={footerLinkClass} href="mailto:developer@fcc-cd.dev">
-          developer@fcc-cd.dev
+        <a className={footerLinkClass} href={`mailto:${PlatformLinks.email}`}>
+          {PlatformLinks.email}
         </a>
-        <a className={footerLinkClass} href="https://kaiyuanshe.feishu.cn/wiki/">
+        <a className={footerLinkClass} href={PlatformLinks.wiki}>
           {t('feishu_wiki')}
         </a>
-        <a
-          className={footerLinkClass}
-          href="https://monitor.fcc-cd.dev/status/service"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a className={footerLinkClass} href={PlatformLinks.status} target="_blank" rel="noreferrer">
           {t('status_page')}
         </a>
       </nav>
