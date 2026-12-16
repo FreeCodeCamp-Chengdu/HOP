@@ -35,9 +35,9 @@ const OpenSourcePage: FC<OpenSourcePageProps> = observer(({ repositories, contri
       <PageHead title={t('open_source_code')} />
       <h1 className="my-5 text-center">{t('open_source_code')}</h1>
 
-      {SourceRepository.map(({ version, repositories: list }) => (
-        <section key={version}>
-          <h2 className="my-4">v{version}</h2>
+      {[...SourceRepository].reverse().map((list, index, { length }) => (
+        <section key={list[0]}>
+          <h2 className="my-4">v{length - index}</h2>
 
           <Row as="ul" className="list-unstyled g-3">
             {list.map(name => {

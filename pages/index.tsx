@@ -6,6 +6,7 @@ import { observer } from 'mobx-react';
 import { ObservedComponent } from 'mobx-react-helper';
 import { cache, compose, errorLogger } from 'next-ssr-middleware';
 import { Badge, Button, Card, Carousel, Col, Container, Image, Row } from 'react-bootstrap';
+
 import { ActivityListLayout } from '../components/Activity/ActivityList';
 import { PageHead } from '../components/layout/PageHead';
 import { PlatformLinks } from '../configuration';
