@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="hop-bg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312E81" />
+      <stop offset="52%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="hop-bolt" x1="36" y1="64" x2="92" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <radialGradient id="hop-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(28 24) rotate(45) scale(88)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle Base -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#hop-bg)" />
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#hop-glow)" />
+  <rect x="5" y="5" width="118" height="118" rx="27" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" />
+
+  <!-- Left Bracket + H Pillar -->
+  <path
+    d="M36 32C36 29.7909 37.7909 28 40 28H46C48.2091 28 50 29.7909 50 32V96C50 98.2091 48.2091 100 46 100H40C37.7909 100 36 98.2091 36 96V32Z"
+    fill="#FFFFFF"
+  />
+  <path
+    d="M28 50L19 64L28 78"
+    stroke="#BAE6FD"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Right Bracket + H Pillar -->
+  <path
+    d="M78 32C78 29.7909 79.7909 28 82 28H88C90.2091 28 92 29.7909 92 32V96C92 98.2091 90.2091 100 88 100H82C79.7909 100 78 98.2091 78 96V32Z"
+    fill="#FFFFFF"
+  />
+  <path
+    d="M100 50L109 64L100 78"
+    stroke="#BAE6FD"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Dynamic Sprint Lightning Bridge -->
+  <path
+    d="M68 40L48 67H64L60 88L80 61H64L68 40Z"
+    fill="url(#hop-bolt)"
+  />
+</svg>

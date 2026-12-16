@@ -15,7 +15,7 @@ import { ObservedComponent } from 'mobx-react-helper';
 import { ScrollList } from 'mobx-restful-table';
 import dynamic from 'next/dynamic';
 import { cache, compose, errorLogger } from 'next-ssr-middleware';
-import { Button, Carousel, Col, Container, Image, Row, Tab, Tabs } from 'react-bootstrap';
+import { Button, Card, Carousel, Col, Container, Image, Row, Tab, Tabs } from 'react-bootstrap';
 
 import { getActivityStatusText } from '../../../components/Activity/ActivityEntry';
 import { AwardList } from '../../../components/Activity/AwardList';
@@ -29,7 +29,7 @@ import { TeamListLayout } from '../../../components/Team/TeamList';
 import { TeamRank } from '../../../components/Team/TeamRank';
 import { isServer } from '../../../configuration';
 import activityStore, { ActivityModel } from '../../../models/Activity';
-import { i18n, I18nContext } from '../../../models/Base/Translation';
+import { I18nContext, i18n } from '../../../models/Base/Translation';
 import sessionStore from '../../../models/User/Session';
 import { convertDatetime } from '../../../utils/time';
 
@@ -278,10 +278,9 @@ export default class ActivityPage extends ObservedComponent<ActivityPageProps, t
                 className="pt-2"
                 eventKey="detail"
                 title={t('hackathon_detail')}
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: Hackathon rich-text HTML detail
                 dangerouslySetInnerHTML={{ __html: detail }}
-              >
-                {/*todo update no data*/}
-              </Tab>
+              />
               <Tab className="pt-2" eventKey="log" title={t('latest_news')}>
                 <AnnouncementList store={myMessage} />
               </Tab>
@@ -315,19 +314,26 @@ export default class ActivityPage extends ObservedComponent<ActivityPageProps, t
             )}
           </Col>
           <Col className="d-flex flex-column">
-            {organizationList.length > 0 && (
-              <>
-                <h2>{t('sponsor_information')}</h2>
+            <section className="mb-4">
+              <h2 className="h5 fw-semibold mb-3">{t('sponsor_information')}</h2>
 
-                <ul className="list-unstyled">
+              {organizationList.length > 0 ? (
+                <ul className="list-unstyled mb-0">
                   {organizationList.map(item => (
                     <li key={item.id} className="mb-2">
                       <OrganizationCard {...item} />
                     </li>
                   ))}
                 </ul>
-              </>
-            )}
+              ) : (
+                <Card
+                  body
+                  className="rounded-4 border-primary-subtle bg-body-tertiary text-muted small"
+                >
+                  {t('event_partners_recruiting')}
+                </Card>
+              )}
+            </section>
             {displayName && location && (
               <>
                 <h2 className="mt-3">{t('competition_location')}</h2>

@@ -1,7 +1,8 @@
+import { Icon } from 'idea-react';
 import { observable } from 'mobx';
 import { observer } from 'mobx-react';
 import { Component } from 'react';
-import { Image } from 'react-bootstrap';
+import { Badge, Image } from 'react-bootstrap';
 
 export interface GitLogoProps {
   name: string;
@@ -22,9 +23,13 @@ export class GitLogo extends Component<GitLogoProps> {
       );
       this.path = src;
     } catch {
-      const { src } = await this.loadImage(`https://github.com/${name}.png`);
+      try {
+        const { src } = await this.loadImage(`https://github.com/${name}.png`);
 
-      this.path = src;
+        this.path = src;
+      } catch {
+        this.path = '';
+      }
     }
   }
 
@@ -43,6 +48,17 @@ export class GitLogo extends Component<GitLogoProps> {
     const { path } = this;
     const { name } = this.props;
 
-    return path && <Image fluid src={path} alt={name} />;
+    return path ? (
+      <Image fluid src={path} alt={name} />
+    ) : (
+      <Badge
+        bg="secondary-subtle"
+        text="secondary"
+        className="d-inline-flex align-items-center gap-1 px-2 py-1 fw-medium"
+      >
+        <Icon name="code-slash" />
+        {name}
+      </Badge>
+    );
   }
 }

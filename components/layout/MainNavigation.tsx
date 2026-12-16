@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useContext, useEffect, useState } from 'react';
 import { Container, Image, Nav, Navbar } from 'react-bootstrap';
 
+import { PlatformLinks } from '../../configuration';
 import { I18nContext } from '../../models/Base/Translation';
 import styles from './MainNavigation.module.less';
 
@@ -31,9 +32,11 @@ export const MainNavigation = observer(() => {
       <Container>
         <Navbar.Brand href="/" className="d-flex align-items-center gap-3 text-white">
           <Image
-            className={classNames('align-top', styles.logo)}
-            src="https://hackathon-api.static.kaiyuanshe.cn/static/logo.jpg"
+            className="align-top rounded-3"
+            src="/logo.svg"
             alt="logo"
+            width={40}
+            height={40}
           />
           <div className="fw-semibold">{t('open_hackathon_platform')}</div>
         </Navbar.Brand>
@@ -48,7 +51,7 @@ export const MainNavigation = observer(() => {
               <Nav.Link
                 className="text-white-50 text-nowrap"
                 target="_blank"
-                href="https://kaiyuanshe.feishu.cn/wiki/wikcnR3wHyfVDrYW2TteaUzAnlh"
+                href={PlatformLinks.wiki}
               >
                 {t('get_started')}
               </Nav.Link>
